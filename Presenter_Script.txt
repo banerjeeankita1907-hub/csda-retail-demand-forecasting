@@ -1,0 +1,40 @@
+PRESENTER SCRIPT (about 5 minutes)
+
+Slide 1 — Opening (20 seconds)
+Good morning. My project is Retail Demand Forecasting and Inventory Decision Support System. It is a Python-based prototype that uses historical daily sales to estimate near-term demand and turn the estimate into a simple replenishment suggestion. I will clearly distinguish the generated demonstration data from real industry data.
+
+Slide 2 — Problem (30 seconds)
+Retail stores face two opposite problems: too little stock can cause stock-outs, while too much stock locks up working capital and can create storage or expiry costs. The question is whether past sales patterns can help estimate demand and identify when a reorder is needed.
+
+Slide 3 — Objectives and scope (25 seconds)
+The prototype prepares data, trains a Random Forest model, compares it with a simple baseline, creates a 14-day forecast, and calculates reorder actions. The sample represents five hypothetical products in two hypothetical stores. No actual company records or live deployment are claimed.
+
+Slide 4 — Workflow (25 seconds)
+The process begins with a daily sales CSV. The preparation stage creates calendar and historical-demand features. The model is trained and evaluated chronologically. The model then generates a recursive 14-day forecast, and the inventory layer translates that into a reorder point and suggested quantity.
+
+Slide 5 — Dataset (25 seconds)
+The generated dataset has 7,300 rows, ten store-product series, and a two-year sample from 1 January 2024 to 30 December 2025. Each row records date, store, product, units sold, price, and promotion flag. The data generator is included in the source code so the demonstration can be reproduced.
+
+Slide 6 — Features and model (35 seconds)
+Features include weekday, month, price, promotion, lags of 7, 14, and 28 days, and rolling averages over 7 and 28 days. The Random Forest uses 220 trees, maximum depth 13, and minimum leaf size 3. I compare it with a lag-7 baseline, which predicts that a day will look like the same weekday in the previous week.
+
+Slide 7 — Evaluation (40 seconds)
+The final 28 days are held out for testing, giving 280 test rows. The Random Forest achieved MAE 2.95 units per day, compared with 4.31 for the baseline, a 31.4 percent reduction. RMSE also decreased from 6.19 to 4.14. These results apply only to this generated sample; real-world accuracy would need to be measured using actual retailer data.
+
+Slide 8 — Forecast plot (25 seconds)
+This graph shows actual sales and predictions for Milk 1L at Store S001 during the hold-out period. It provides an example of how the model tracks the pattern. The aggregate metrics are more important than one selected graph, because the evaluation covers all 280 rows.
+
+Slide 9 — Inventory rule (40 seconds)
+The second part converts forecast demand into a replenishment action. I assume a seven-day supplier lead time and use a safety-stock buffer based on hold-out residual variability. The reorder point is expected demand during lead time plus safety stock. In this synthetic run, three of ten store-product combinations are flagged for reorder. The inventory snapshot itself is generated, not observed from a real shop.
+
+Slide 10 — Feature importance (25 seconds)
+Permutation importance suggests that the 28-day rolling mean was the strongest feature in this run. This tells us that the model relied on recent demand level. It is not a causal explanation and does not prove that changing a feature will cause demand to change.
+
+Slide 11 — Limitations (35 seconds)
+The main limitations are synthetic data, assumed lead time, generated inventory, pooled uncertainty, and a rolling one-day-ahead test rather than a fixed 28-day blind forecast. A real pilot would require permissioned sales and stock data, validation with store managers and suppliers, stronger backtesting, and human approval before orders are placed.
+
+Slide 12 — Closing (20 seconds)
+The project demonstrates a complete route from historical sales to a demand estimate and a stock decision. The main learning is that machine learning becomes more useful when the prediction is connected to an explicit business rule. The next step is validation with real data and stakeholder feedback. Thank you.
+
+IF ASKED ABOUT INDUSTRY PLACEMENT
+This file is a prototype demonstration using generated data. It is not a certificate of internship or proof of a completed company placement. Any requirement for a real industry mentor, approved project abstract, company confirmation, or placement evaluation must be completed with genuine details and evidence.
